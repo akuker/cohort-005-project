@@ -85,7 +85,7 @@ export function LessonNote({ note }: { note: SavedNote | null }) {
           />
           <div className="flex items-center gap-3">
             <Button type="submit" size="sm" disabled={!canSave}>
-              {status.kind === "saving" ? "Saving..." : "Save note"}
+              {status.kind === "saving" ? "Saving…" : "Save note"}
             </Button>
             <span className="text-xs">
               <StatusText status={status} />

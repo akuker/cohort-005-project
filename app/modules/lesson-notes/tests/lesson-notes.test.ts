@@ -51,6 +51,25 @@ describe("noteDraft", () => {
     expect(result.canSave).toBe(false);
   });
 
+  it("treats a draft that differs only by surrounding whitespace as saved", () => {
+    // The server trims the body it stores, so "hello\n" saves as "hello".
+    const result = noteDraft(
+      input({ draft: `  ${saved.body}\n`, saved, maxLength: 100 })
+    );
+    expect(result.status).toEqual({
+      kind: "saved",
+      updatedAt: saved.updatedAt,
+    });
+    expect(result.canSave).toBe(false);
+  });
+
+  it("does not count surrounding whitespace toward the limit", () => {
+    const result = noteDraft(input({ draft: ` ${"a".repeat(20)}\n` }));
+    expect(result.tooLong).toBe(false);
+    expect(result.length).toBe(20);
+    expect(result.canSave).toBe(true);
+  });
+
   it("flags an edit to the saved note as unsaved", () => {
     const result = noteDraft(
       input({ draft: `${saved.body}!`, saved, maxLength: 100 })

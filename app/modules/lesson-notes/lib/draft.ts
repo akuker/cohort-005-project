@@ -41,10 +41,12 @@ function statusOf(
 }
 
 export function describeDraft(input: NoteDraftInput): NoteDraft {
-  const length = input.draft.length;
+  // Measure and compare what the server will store: it trims the body.
+  const body = input.draft.trim();
+  const length = body.length;
   const tooLong = length > input.maxLength;
-  const blank = input.draft.trim().length === 0;
-  const changed = input.saved ? input.draft !== input.saved.body : !blank;
+  const blank = length === 0;
+  const changed = input.saved ? body !== input.saved.body : !blank;
   const status = statusOf(input, { tooLong, changed, blank });
 
   return {
